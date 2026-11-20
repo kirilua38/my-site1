@@ -267,6 +267,25 @@
   color: var(--color-facebook);
 }
 
+/* Буквы «Google» в цветах логотипа: синяя, красная, жёлтая, синяя, зелёная, красная */
+.rating-card--google .rating-card__name span:nth-child(1),
+.rating-card--google .rating-card__name span:nth-child(4) {
+  color: var(--color-google-blue);
+}
+
+.rating-card--google .rating-card__name span:nth-child(2),
+.rating-card--google .rating-card__name span:nth-child(6) {
+  color: var(--color-google-red);
+}
+
+.rating-card--google .rating-card__name span:nth-child(3) {
+  color: var(--color-google-yellow);
+}
+
+.rating-card--google .rating-card__name span:nth-child(5) {
+  color: var(--color-google-green);
+}
+
 .rating-card__score {
   font-size: 14px;
   font-weight: 600;

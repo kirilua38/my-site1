@@ -39,6 +39,11 @@
   --color-error: #d93025;
   --color-link: #ff8562;
   --color-facebook: #1877f2;
+  /* Фирменные цвета букв логотипа Google — для названия в карточке рейтинга на главной */
+  --color-google-blue: #4285f4;
+  --color-google-red: #ea4335;
+  --color-google-yellow: #fbbc05;
+  --color-google-green: #34a853;
   --color-telegram: #1d98dc;
   --color-whatsapp: #27d061;
   --color-viber: #7360f2;
