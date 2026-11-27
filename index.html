@@ -20,7 +20,7 @@
   <link rel="icon" href="img/common/favicon-32x32.png" type="image/png">
   <link rel="apple-touch-icon" href="img/common/apple-touch-icon.png">
   <!-- Фото первого экрана — фон в CSS, браузер нашёл бы его поздно; грузим заранее, только там, где оно показывается (до 980px) -->
-  <link rel="preload" as="image" href="img/common/hero.webp" type="image/webp" media="(max-width: 979px)" fetchpriority="high">
+  <link rel="preload" as="image" href="img/common/hero.webp" type="image/webp" fetchpriority="high">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +35,7 @@
   <script src="js/slider.js" defer></script>
   <script src="js/gallery.js" defer></script>
   <script src="js/forms.js" defer></script>
+  <script src="js/reveal.js" defer></script>
 </head>
 <body>
   <!-- Шапка: одинаковая на всех страницах (index.html, kod95ukr.html, chipcard.html, contacts.html; на contacts.html — с классом header--solid). Правишь в одной — повтори во всех -->
@@ -42,8 +43,8 @@
     <div class="header__inner container">
       <a class="header__logo" href="index.html">
         <img class="header__logo-img" src="img/common/logo.png" width="380" height="168" alt="TruckAcademy — школа далекобійників нового покоління">
-        <!-- Подпись повторяет alt логотипа: прячем её от программ экранного чтения, чтобы текст не звучал дважды -->
-        <span class="header__tagline" aria-hidden="true">TruckAcademy — школа далекобійників нового покоління</span>
+        <!-- Полное название компании — внутри ссылки-логотипа, рядом с картинкой: при открытом меню js/menu.js отключает его вместе с логотипом -->
+        <span class="header__company">ТОВ «Харківський навчальний центр підготовки і підвищення кваліфікації та професійної компетенції на транспорті»</span>
       </a>
 
       <button class="header__burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="header-panel">
@@ -81,40 +82,40 @@
   </header>
 
   <main>
-    <!-- Первый экран. До 980px — фото под подложкой, шапка лежит поверх; на компьютере — без фото, как в оригинале -->
-    <section class="hero">
-      <div class="hero__inner container">
-        <p class="hero__eyebrow">Школа далекобійників TruckAcademy</p>
-        <h1 class="hero__title">Код 95 - офіційний центр. <span class="hero__accent">Перша Школа Далекобійників.</span> Робота в компаніях з бездоганною репутацією</h1>
-        <p class="hero__subtitle">Для водіїв з наявною категорією СЕ</p>
-        <ul class="hero__features">
-          <li class="hero__feature">4 роки успішної роботи</li>
-          <li class="hero__feature hero__feature--main">№1 транспортний центр за відгуками клієнтів</li>
-          <li class="hero__feature">Понад 4000 задоволених клієнтів</li>
-          <li class="hero__feature">Гарантія найкращих умов на ринку</li>
+    <!--
+      Первый экран: общий блок внутренних страниц (css/components.css) — фото под тёмной подложкой, всё по центру;
+      вариант page-hero--home (css/home.css) — надпись сверху, заголовок в три строки, линии между пунктами
+    -->
+    <section class="page-hero page-hero--home">
+      <div class="page-hero__inner container">
+        <p class="page-hero__eyebrow">Школа далекобійників TruckAcademy</p>
+        <h1 class="page-hero__title">Код 95 – офіційний центр. <span class="page-hero__accent">Професійна школа далекобійників.</span> <span class="page-hero__subtitle">Відкрийте можливості міжнародних перевезень.</span></h1>
+        <p class="page-hero__text">Для водіїв з наявною категорією СЕ</p>
+        <ul class="page-hero__features">
+          <li><span><strong>4 роки</strong> успішної роботи</span></li>
+          <li><span><strong>№1</strong> транспортний центр за відгуками клієнтів</span></li>
+          <li><span>Понад <strong>4000</strong> задоволених клієнтів</span></li>
+          <li><span>Гарантія <strong>найкращих</strong> умов на ринку</span></li>
         </ul>
-        <div class="hero__action">
-          <button class="btn hero__button" type="button" data-modal-open="consultation">Безкоштовна консультація</button>
-          <p class="hero__note">Вкажіть Ваші контактні дані і ми зателефонуємо Вам</p>
-        </div>
+        <button class="btn page-hero__button" type="button" data-modal-open="consultation">Безкоштовна консультація</button>
       </div>
-      <img class="hero__scroll" src="img/home/scroll-down.svg" width="43" height="42" alt="">
+      <span class="page-hero__scroll" aria-hidden="true"></span>
     </section>
 
     <section class="stats">
       <div class="container">
-        <h2 class="stats__title"><span class="stats__brand">TruckAcademy</span> в цифрах</h2>
+        <h2 class="stats__title" data-reveal="down"><span class="stats__brand">TruckAcademy</span> в цифрах</h2>
         <ul class="stats__list">
-          <li><span class="stats__number">4 роки</span> <span class="stats__caption">успішної роботи</span></li>
-          <li><span class="stats__number">4000+</span> <span class="stats__caption">задоволених клієнтів</span></li>
-          <li><span class="stats__number">75%</span> <span class="stats__caption">за рекомендацією</span></li>
+          <li data-reveal><span class="stats__number">4 роки</span> <span class="stats__caption">успішної роботи</span></li>
+          <li data-reveal><span class="stats__number">4000+</span> <span class="stats__caption">задоволених клієнтів</span></li>
+          <li data-reveal><span class="stats__number">75%</span> <span class="stats__caption">за рекомендацією</span></li>
         </ul>
       </div>
     </section>
 
     <!-- «Напрямки роботи»: до 980px карточки столбиком, на компьютере — слайдер (js/slider.js) -->
     <section class="directions" data-slider>
-      <div class="directions__head container">
+      <div class="directions__head container" data-reveal="down">
         <div>
           <p class="directions__label">Напрямки роботи</p>
           <h2 class="directions__title">Чим ми можемо<br> вам допомогти?</h2>
@@ -131,7 +132,7 @@
 
       <!-- Порядок карточек = порядок цветов активной точки слайдера (css/home.css, .directions__dots) -->
       <ul class="directions__list slider__track" data-slider-track aria-label="Напрямки роботи">
-        <li class="direction-card">
+        <li class="direction-card" data-reveal>
           <div class="direction-card__media">
             <img class="direction-card__img" src="img/home/direction-kod95.webp" width="640" height="406" alt="Код 95" loading="lazy">
             <span class="direction-card__num">01</span>
@@ -149,7 +150,7 @@
             <a class="direction-card__link" href="kod95ukr.html">Деталі по "Код 95" <span aria-hidden="true">→</span></a>
           </div>
         </li>
-        <li class="direction-card direction-card--chipcard">
+        <li class="direction-card direction-card--chipcard" data-reveal>
           <div class="direction-card__media">
             <img class="direction-card__img" src="img/home/direction-chipcard.webp" width="640" height="410" alt="Картка для цифрового тахографа (Чіп-карта)" loading="lazy">
             <span class="direction-card__num">02</span>
@@ -174,18 +175,18 @@
 
     <section class="rating">
       <div class="rating__inner container">
-        <div class="rating__text">
+        <div class="rating__text" data-reveal="left">
           <p class="rating__label">Відгуки</p>
           <h2 class="rating__title">Репутація перш за все</h2>
           <p class="rating__descr">Найвищий рейтинг серед компаній у нашій сфері</p>
         </div>
         <ul class="rating__cards">
-          <li class="rating-card rating-card--google">
+          <li class="rating-card rating-card--google" data-reveal>
             <p class="rating-card__name"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></p>
             <p class="rating-card__score"><span class="rating-card__value">5.0</span> / 5</p>
             <span class="rating-card__stars stars" role="img" aria-label="5 з 5 зірок"></span>
           </li>
-          <li class="rating-card rating-card--facebook">
+          <li class="rating-card rating-card--facebook" data-reveal>
             <p class="rating-card__name">facebook</p>
             <p class="rating-card__score"><span class="rating-card__value">5.0</span> / 5</p>
             <span class="rating-card__stars stars" role="img" aria-label="5 з 5 зірок"></span>
@@ -197,8 +198,8 @@
     <!-- Блок консультации: на телефоне всё столбиком, картинка телефона внизу; с 640px картинка слева, форма справа -->
     <section class="consult">
       <div class="consult__panel">
-        <img class="consult__arc consult__arc--yellow" src="img/common/arc-yellow.svg" width="94" height="94" alt="" loading="lazy">
-        <img class="consult__arc consult__arc--gray" src="img/common/arc-gray.svg" width="200" height="200" alt="" loading="lazy">
+        <img class="consult__arc consult__arc--yellow" data-reveal="right" src="img/common/arc-yellow.svg" width="94" height="94" alt="" loading="lazy">
+        <img class="consult__arc consult__arc--gray" data-reveal="left" src="img/common/arc-gray.svg" width="200" height="200" alt="" loading="lazy">
 
         <h2 class="consult__title">Отримати безкоштовну консультацію</h2>
 
@@ -229,8 +230,8 @@
             </form>
 
             <div class="consult__messengers">
-              <p class="consult__hint">Або пишіть самостійно у месенджерах</p>
-              <img class="consult__arrow" src="img/common/arrow-curve.svg" width="30" height="15" alt="" loading="lazy">
+              <p class="consult__hint" data-reveal="right">Або пишіть самостійно у месенджерах</p>
+              <img class="consult__arrow" data-reveal="right" src="img/common/arrow-curve.svg" width="30" height="15" alt="" loading="lazy">
               <ul class="consult__icons">
                 <li><a href="viber://add?number=380677308325" aria-label="Viber"><img src="img/common/viber_4.svg" width="30" height="30" alt="" loading="lazy"></a></li>
                 <li><a href="https://t.me/eurodrivers" target="_blank" rel="noopener" aria-label="Telegram"><img src="img/common/telegram_4.svg" width="30" height="30" alt="" loading="lazy"></a></li>
@@ -239,7 +240,7 @@
             </div>
           </div>
 
-          <img class="consult__phone" src="img/common/phone-call.png" width="400" height="803" alt="Телефон із вхідним дзвінком від TruckAcademy" loading="lazy">
+          <img class="consult__phone" data-reveal="group" src="img/common/phone-call.png" width="400" height="803" alt="Телефон із вхідним дзвінком від TruckAcademy" loading="lazy">
         </div>
       </div>
     </section>
@@ -247,33 +248,29 @@
     <!-- Фотогалерея для компьютера (с 980px), как в оригинале; до 980px вместо неё мобильная, ниже. Листание и миниатюры — js/slider.js (без листания по кругу), клик по фото — увеличение (js/gallery.js) -->
     <section class="gallery" data-gallery data-slider data-slider-loop="false" aria-label="Фотогалерея">
       <div class="gallery__inner">
-        <ul class="gallery__track slider__track" data-slider-track aria-label="Фото TruckAcademy">
-          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 1 з 10"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-1.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 1 з 10" loading="lazy"></picture></button></li>
-          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 2 з 10"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-2.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 2 з 10" loading="lazy"></picture></button></li>
-          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 3 з 10"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-3.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 3 з 10" loading="lazy"></picture></button></li>
-          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 4 з 10"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-4.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 4 з 10" loading="lazy"></picture></button></li>
-          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 5 з 10"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-5.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 5 з 10" loading="lazy"></picture></button></li>
-          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 6 з 10"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-6.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 6 з 10" loading="lazy"></picture></button></li>
-          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 7 з 10"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-7.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 7 з 10" loading="lazy"></picture></button></li>
-          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 8 з 10"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-8.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 8 з 10" loading="lazy"></picture></button></li>
-          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 9 з 10"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-9.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 9 з 10" loading="lazy"></picture></button></li>
-          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 10 з 10"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-10.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 10 з 10" loading="lazy"></picture></button></li>
+        <ul class="gallery__track slider__track" data-slider-track data-reveal aria-label="Фото TruckAcademy">
+          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 1 з 8"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-1.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1604" height="1154" alt="Фото TruckAcademy, 1 з 8" loading="lazy"></picture></button></li>
+          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 2 з 8"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-2.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="719" height="1080" alt="Фото TruckAcademy, 2 з 8" loading="lazy"></picture></button></li>
+          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 3 з 8"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-3.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1287" height="1290" alt="Фото TruckAcademy, 3 з 8" loading="lazy"></picture></button></li>
+          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 4 з 8"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-4.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1604" height="1154" alt="Фото TruckAcademy, 4 з 8" loading="lazy"></picture></button></li>
+          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 5 з 8"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-5.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1486" height="1290" alt="Фото TruckAcademy, 5 з 8" loading="lazy"></picture></button></li>
+          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 6 з 8"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-6.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1489" height="1118" alt="Фото TruckAcademy, 6 з 8" loading="lazy"></picture></button></li>
+          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 7 з 8"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-7.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="792" height="796" alt="Фото TruckAcademy, 7 з 8" loading="lazy"></picture></button></li>
+          <li class="gallery__slide"><button class="gallery__zoom" type="button" aria-label="Збільшити фото 8 з 8"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-8.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1199" height="796" alt="Фото TruckAcademy, 8 з 8" loading="lazy"></picture></button></li>
         </ul>
-        <div class="gallery__thumbs">
+        <div class="gallery__thumbs" data-reveal>
           <button class="slider__arrow gallery__arrow gallery__arrow--prev" type="button" aria-label="Попереднє фото" data-slider-prev>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <ul class="gallery__thumbs-list" data-slider-dots>
-            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 1"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-1.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="" loading="lazy"></picture></button></li>
-            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 2"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-2.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="" loading="lazy"></picture></button></li>
-            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 3"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-3.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="" loading="lazy"></picture></button></li>
-            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 4"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-4.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="" loading="lazy"></picture></button></li>
-            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 5"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-5.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="" loading="lazy"></picture></button></li>
-            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 6"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-6.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="" loading="lazy"></picture></button></li>
-            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 7"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-7.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="" loading="lazy"></picture></button></li>
-            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 8"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-8.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="" loading="lazy"></picture></button></li>
-            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 9"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-9.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="" loading="lazy"></picture></button></li>
-            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 10"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-10.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="" loading="lazy"></picture></button></li>
+            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 1"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-1.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1604" height="1154" alt="" loading="lazy"></picture></button></li>
+            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 2"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-2.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="719" height="1080" alt="" loading="lazy"></picture></button></li>
+            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 3"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-3.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1287" height="1290" alt="" loading="lazy"></picture></button></li>
+            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 4"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-4.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1604" height="1154" alt="" loading="lazy"></picture></button></li>
+            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 5"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-5.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1486" height="1290" alt="" loading="lazy"></picture></button></li>
+            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 6"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-6.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1489" height="1118" alt="" loading="lazy"></picture></button></li>
+            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 7"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-7.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="792" height="796" alt="" loading="lazy"></picture></button></li>
+            <li><button class="gallery__thumb" type="button" aria-label="Показати фото 8"><picture><source media="(min-width: 980px)" srcset="img/common/gallery-8.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1199" height="796" alt="" loading="lazy"></picture></button></li>
           </ul>
           <button class="slider__arrow gallery__arrow gallery__arrow--next" type="button" aria-label="Наступне фото" data-slider-next>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -285,18 +282,16 @@
     <!-- Мобильная фотогалерея: до 980px вместо галереи выше, как в оригинале — фото со стрелками и точками, без миниатюр и увеличения. Листание по кругу — js/slider.js.
          Настоящие фото только до 980px (<picture>, условие — точная противоположность @media (min-width: 980px)), на компьютере скрытая секция их не скачивает -->
     <section class="gallery-mobile" data-slider aria-label="Фотогалерея">
-      <div class="gallery-mobile__slider">
+      <div class="gallery-mobile__slider" data-reveal>
         <ul class="gallery-mobile__track slider__track" data-slider-track aria-label="Фото TruckAcademy">
-          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-1.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 1 з 10" loading="lazy"></picture></li>
-          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-2.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 2 з 10" loading="lazy"></picture></li>
-          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-3.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 3 з 10" loading="lazy"></picture></li>
-          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-4.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 4 з 10" loading="lazy"></picture></li>
-          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-5.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 5 з 10" loading="lazy"></picture></li>
-          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-6.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 6 з 10" loading="lazy"></picture></li>
-          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-7.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 7 з 10" loading="lazy"></picture></li>
-          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-8.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 8 з 10" loading="lazy"></picture></li>
-          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-9.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 9 з 10" loading="lazy"></picture></li>
-          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-10.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1067" height="771" alt="Фото TruckAcademy, 10 з 10" loading="lazy"></picture></li>
+          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-1.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1604" height="1154" alt="Фото TruckAcademy, 1 з 8" loading="lazy"></picture></li>
+          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-2.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="719" height="1080" alt="Фото TruckAcademy, 2 з 8" loading="lazy"></picture></li>
+          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-3.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1287" height="1290" alt="Фото TruckAcademy, 3 з 8" loading="lazy"></picture></li>
+          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-4.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1604" height="1154" alt="Фото TruckAcademy, 4 з 8" loading="lazy"></picture></li>
+          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-5.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1486" height="1290" alt="Фото TruckAcademy, 5 з 8" loading="lazy"></picture></li>
+          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-6.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1489" height="1118" alt="Фото TruckAcademy, 6 з 8" loading="lazy"></picture></li>
+          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-7.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="792" height="796" alt="Фото TruckAcademy, 7 з 8" loading="lazy"></picture></li>
+          <li class="gallery-mobile__slide"><picture><source media="not all and (min-width: 980px)" srcset="img/common/gallery-8.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1199" height="796" alt="Фото TruckAcademy, 8 з 8" loading="lazy"></picture></li>
         </ul>
         <button class="slider__arrow gallery-mobile__arrow gallery-mobile__arrow--prev" type="button" aria-label="Попереднє фото" data-slider-prev>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -305,7 +300,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
-      <div class="slider__dots gallery-mobile__dots" data-slider-dots></div>
+      <div class="slider__dots gallery-mobile__dots" data-slider-dots data-reveal></div>
     </section>
 
     <!-- FAQ на встроенных раскрывающихся блоках <details>: работают без JS, с клавиатуры и в программах экранного чтения -->
@@ -313,7 +308,7 @@
       <div class="container">
         <h2 class="faq__title">Відповіді на поширені запитання</h2>
         <div class="faq__list">
-          <details class="faq__item">
+          <details class="faq__item" data-reveal="down">
             <summary class="faq__question">Чим саме займається школа TruckAcademy і які послуги я можу отримати?</summary>
             <div class="faq__answer">
               <p>TruckAcademy — це не просто автошкола, а центр комплексної підготовки та супроводу водія в Україні та Європі. Наші послуги включають:</p>
@@ -326,7 +321,7 @@
             </div>
           </details>
 
-          <details class="faq__item">
+          <details class="faq__item" data-reveal="down">
             <summary class="faq__question">Кому потрібен саме український "Код 95", а кому — європейський?</summary>
             <div class="faq__answer">
               <p><strong>Кому потрібен саме український "Код 95", а кому — європейський?</strong><br>Відповідь: Це ключова відмінність, яку варто розуміти перед початком навчання:</p>
@@ -338,14 +333,14 @@
             </div>
           </details>
 
-          <details class="faq__item">
+          <details class="faq__item" data-reveal="down">
             <summary class="faq__question">Як перевірити, що ваші документи офіційні?</summary>
             <div class="faq__answer">
               <p>Ми працюємо виключно в правовому полі. Українські сертифікати видаються на підставі наказу Міністерства № 789 та відображаються в державному реєстрі. Польські документи оформлюються через нашу філію з внесенням даних у профіль водія (PKZ) у польській системі обліку.</p>
             </div>
           </details>
 
-          <details class="faq__item">
+          <details class="faq__item" data-reveal="down">
             <summary class="faq__question">Що входить у ваш "супровід" при працевлаштуванні в Європі?</summary>
             <div class="faq__answer">
               <ul>
@@ -362,8 +357,8 @@
 
     <!-- «Відгуки»: слайдер скриншотов; на планшете и компьютере текущий отзыв по центру, соседние выглядывают -->
     <section class="reviews" data-slider>
-      <h2 class="reviews__title">Відгуки</h2>
-      <div class="reviews__slider">
+      <h2 class="reviews__title" data-reveal="down">Відгуки</h2>
+      <div class="reviews__slider" data-reveal>
         <ul class="reviews__list slider__track" data-slider-track aria-label="Відгуки клієнтів">
           <li class="reviews__slide"><img src="img/common/review-1.webp" width="1536" height="1024" alt="Скриншот відгуку клієнта, 1 з 8" loading="lazy"></li>
           <li class="reviews__slide"><img src="img/common/review-2.webp" width="1536" height="1024" alt="Скриншот відгуку клієнта, 2 з 8" loading="lazy"></li>
@@ -381,7 +376,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
-      <div class="slider__dots reviews__dots" data-slider-dots></div>
+      <div class="slider__dots reviews__dots" data-slider-dots data-reveal></div>
     </section>
   </main>
 

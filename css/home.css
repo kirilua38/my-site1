@@ -5,196 +5,123 @@
 
 /* ===== Первый экран ===== */
 
-/* Телефон и планшет: фото команды под тёмной подложкой, шапка с логотипом лежит сверху */
-.hero {
-  position: relative;
-  background-color: var(--color-hero-bg);
-  background-image: var(--gradient-hero), url("../img/common/hero.webp");
-  background-position: center;
-  background-size: cover;
-  color: var(--color-text-on-dark);
+/*
+  Общий блок первого экрана, как на «Код 95» и «Чип-карте» (.page-hero в components.css): фото под тёмной подложкой,
+  всё по центру, пункты с галочками. Здесь — только отличия главной (вариант page-hero--home): надпись над заголовком,
+  заголовок в три строки, подзаголовок светлее, линии между пунктами на компьютере, кнопка крупнее.
+  Этап 2: раньше на компьютере был тёмный градиент без фото, текст слева — как в оригинале
+*/
+
+/*
+  На телефоне шапка с логотипом в белой подложке лежит сверху — отступ больше, чем на «Код 95»: первой идёт надпись.
+  На самых узких телефонах подложка выше (название компании в 8 строк), поэтому отступ растёт: 100px от ~400px, 120px на 320px
+*/
+.page-hero--home .page-hero__inner {
+  min-height: 0;
+  padding-block: clamp(100px, 200px - 25vw, 120px) 90px;
 }
 
-.hero__inner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-height: 620px;
-  padding-block: 100px 90px;
-}
-
-.hero__eyebrow {
+.page-hero__eyebrow {
   margin-bottom: 14px;
   font-size: 14px;
   font-weight: 600;
 }
 
-.hero__title {
-  margin-bottom: 20px;
-  font-size: 32px;
-  line-height: 1.1;
+/* Каждое предложение заголовка — своей строкой: зелёное выделение и третья строка — блоки внутри <h1> */
+.page-hero--home .page-hero__title {
+  margin-bottom: 16px;
+  font-size: 30px;
+  line-height: 1.15;
   color: inherit;
 }
 
 /* Текст, залитый градиентом: фон-градиент виден только сквозь буквы */
-.hero__accent {
+.page-hero__accent {
+  display: block;
   background-image: var(--gradient-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* В оригинале на телефоне и планшете этой строки и трёх преимуществ из четырёх нет */
-.hero__subtitle,
-.hero__feature {
-  display: none;
+/* Третья строка — в 0,6 размера заголовка (em — от размера шрифта <h1>), поэтому одно правило на все ширины */
+.page-hero--home .page-hero__subtitle {
+  max-width: none;
+  margin: 6px 0 0;
+  font-size: 0.6em;
+  line-height: 1.25;
 }
 
-.hero__features {
-  margin: 0 0 24px;
-  padding: 0;
-  list-style: none;
-}
-
-.hero__feature--main {
-  display: block;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.hero__action {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.hero__button {
-  min-height: 52px;
-  padding-inline: 24px;
+.page-hero--home .page-hero__text {
+  max-width: none;
+  margin-bottom: 28px;
   font-size: 16px;
-  font-weight: 500;
-}
-
-.hero__note {
-  max-width: 200px;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.5;
   color: var(--color-text-muted-on-dark);
 }
 
-/* Значок «листайте вниз» внизу по центру */
-.hero__scroll {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  width: 34px;
-  transform: translateX(-50%);
-}
-
 @media (min-width: 640px) {
-  .hero__inner {
-    min-height: 520px;
+  .page-hero--home .page-hero__inner {
+    padding-block: 100px 110px;
   }
 
-  .hero__title {
-    font-size: 42px;
+  .page-hero--home .page-hero__title {
+    font-size: 44px;
   }
 
-  .hero__action {
-    flex-direction: row;
-    align-items: center;
-    gap: 30px;
-  }
-
-  .hero__button {
-    font-size: 14px;
-  }
-
-  .hero__note {
-    max-width: 150px;
-    font-size: 11px;
-  }
-}
-
-/* Компьютер: без фото, только тёмный градиент; высота 82% экрана */
-@media (min-width: 980px) {
-  .hero {
-    background-image: var(--gradient-hero);
-  }
-
-  .hero__inner {
-    justify-content: center;
-    min-height: 82vh;
-    padding-block: 40px 90px;
-  }
-
-  .hero__eyebrow {
-    margin-bottom: 16px;
+  .page-hero--home .page-hero__text {
+    margin-bottom: 40px;
     font-size: 18px;
   }
+}
 
-  /* В оригинале 64px, но Manrope шире Circe: на 58px заголовок занимает те же три строки */
-  .hero__title {
-    max-width: 1115px;
+/*
+  Компьютер: пункты — четыре равные колонки, между ними тонкие линии, содержимое по центру своей колонки.
+  Размер заголовка «резиновый»: на 980px строка «Професійна школа далекобійників.» иначе не помещается в одну строку
+*/
+@media (min-width: 980px) {
+  .page-hero--home .page-hero__inner {
+    padding-block: 50px 120px;
+  }
+
+  .page-hero__eyebrow {
     margin-bottom: 16px;
-    font-size: 58px;
-  }
-
-  .hero__subtitle {
-    display: block;
-    margin-bottom: 36px;
-    font-size: 22px;
-    line-height: 1.55;
-    color: var(--color-text-muted-on-dark);
-  }
-
-  .hero__features {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 30px;
-    width: 100%;
-    margin-bottom: 50px;
-  }
-
-  .hero__feature,
-  .hero__feature--main {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-size: 17px;
-    font-weight: 500;
-    line-height: 24px;
-  }
-
-  /* Синяя галочка перед каждым преимуществом */
-  .hero__feature::before {
-    content: "";
-    flex-shrink: 0;
-    width: 40px;
-    height: 40px;
-    background: url("../img/common/check.svg") center / contain no-repeat;
-  }
-
-  .hero__action {
-    align-self: center;
-    gap: 40px;
-  }
-
-  .hero__button {
-    min-height: 62px;
-    padding-inline: 20px;
     font-size: 20px;
   }
 
-  .hero__note {
-    max-width: 180px;
-    font-size: 14px;
+  .page-hero--home .page-hero__title {
+    font-size: clamp(44px, 4.4vw, 60px);
   }
 
-  .hero__scroll {
-    width: 43px;
+  .page-hero--home .page-hero__text {
+    margin-bottom: 40px;
+    font-size: 22px;
+  }
+
+  .page-hero--home .page-hero__features {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: none;
+    column-gap: 0;
+  }
+
+  /*
+    Отступы от линий и зазор у галочки «резиновые»: на 980px колонка всего ~230px, и с полными 20px и 16px
+    «№1 транспортний центр за відгуками клієнтів» разваливался на 5 строк; так — 3 строки, на широком экране — как раньше
+  */
+  .page-hero--home .page-hero__features li {
+    justify-content: center;
+    gap: clamp(10px, 1.25vw, 16px);
+    padding-inline: clamp(8px, 1.6vw - 6px, 20px);
+  }
+
+  .page-hero--home .page-hero__features li + li {
+    border-left: 1px solid color-mix(in srgb, var(--color-text-on-dark) 25%, transparent);
+  }
+
+  .page-hero--home .page-hero__button {
+    min-width: 440px;
+    min-height: 72px;
+    font-size: 22px;
+    font-weight: 600;
   }
 }
 

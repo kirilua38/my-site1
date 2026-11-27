@@ -34,6 +34,7 @@
   <script src="js/to-top.js" defer></script>
   <script src="js/slider.js" defer></script>
   <script src="js/forms.js" defer></script>
+  <script src="js/reveal.js" defer></script>
 </head>
 <body>
   <!-- Шапка: одинаковая на всех страницах (index.html, kod95ukr.html, chipcard.html, contacts.html; на contacts.html — с классом header--solid). Правишь в одной — повтори во всех -->
@@ -41,8 +42,8 @@
     <div class="header__inner container">
       <a class="header__logo" href="index.html">
         <img class="header__logo-img" src="img/common/logo.png" width="380" height="168" alt="TruckAcademy — школа далекобійників нового покоління">
-        <!-- Подпись повторяет alt логотипа: прячем её от программ экранного чтения, чтобы текст не звучал дважды -->
-        <span class="header__tagline" aria-hidden="true">TruckAcademy — школа далекобійників нового покоління</span>
+        <!-- Полное название компании — внутри ссылки-логотипа, рядом с картинкой: при открытом меню js/menu.js отключает его вместе с логотипом -->
+        <span class="header__company">ТОВ «Харківський навчальний центр підготовки і підвищення кваліфікації та професійної компетенції на транспорті»</span>
       </a>
 
       <button class="header__burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="header-panel">
@@ -104,7 +105,7 @@
         <p class="section-label">Чіп-карта</p>
         <h2 class="section-title">Інструкція отримання ЧІП-КАРТИ</h2>
         <div class="bento__grid">
-          <div class="bento__card bento__list-card">
+          <div class="bento__card bento__list-card" data-reveal>
             <p class="bento__eyebrow">Як отримати</p>
             <h3 class="bento__card-title">Покрокова інструкція оформлення картки для цифрових тахографів</h3>
             <ol class="bento__steps">
@@ -116,15 +117,15 @@
             </ol>
           </div>
           <div class="bento__side">
-            <figure class="bento__card bento__image">
+            <figure class="bento__card bento__image" data-reveal>
               <img src="img/chipcard/chip-card-front.webp" width="640" height="410" alt="Картка водія — лицьова сторона" loading="lazy">
               <figcaption>Картка водія — лицьова</figcaption>
             </figure>
-            <figure class="bento__card bento__image">
+            <figure class="bento__card bento__image" data-reveal>
               <img src="img/chipcard/chip-card-back.webp" width="640" height="410" alt="Картка водія — зворотна сторона" loading="lazy">
               <figcaption>Картка водія — зворотна</figcaption>
             </figure>
-            <div class="bento__card bento__info">
+            <div class="bento__card bento__info" data-reveal>
               <p class="bento__info-title">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 16v-4M12 8h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                 Важливо знати
@@ -142,7 +143,7 @@
             </div>
           </div>
         </div>
-        <div class="bento__cta">
+        <div class="bento__cta" data-reveal>
           <div class="bento__cta-text">
             <p class="bento__cta-title">Бажаєте отримати чіп-карту?</p>
             <p class="bento__badge"><span>Акредитовано згідно<br>наказу МІУ №789</span></p>
@@ -174,8 +175,8 @@
     <!-- Блок консультации «в рамке», как на «Код 95»: на телефоне всё столбиком, картинка телефона внизу; с 640px картинка слева, форма справа -->
     <section class="consult consult--framed">
       <div class="consult__panel">
-        <img class="consult__arc consult__arc--yellow" src="img/common/arc-yellow.svg" width="94" height="94" alt="" loading="lazy">
-        <img class="consult__arc consult__arc--gray" src="img/common/arc-gray.svg" width="200" height="200" alt="" loading="lazy">
+        <img class="consult__arc consult__arc--yellow" data-reveal="right" src="img/common/arc-yellow.svg" width="94" height="94" alt="" loading="lazy">
+        <img class="consult__arc consult__arc--gray" data-reveal="left" src="img/common/arc-gray.svg" width="200" height="200" alt="" loading="lazy">
 
         <h2 class="consult__title">Отримати ЧІП-КАРТУ</h2>
 
@@ -207,8 +208,8 @@
             </form>
 
             <div class="consult__messengers">
-              <p class="consult__hint">Або пишіть самостійно у месенджерах</p>
-              <img class="consult__arrow" src="img/common/arrow-curve.svg" width="30" height="15" alt="" loading="lazy">
+              <p class="consult__hint" data-reveal="right">Або пишіть самостійно у месенджерах</p>
+              <img class="consult__arrow" data-reveal="right" src="img/common/arrow-curve.svg" width="30" height="15" alt="" loading="lazy">
               <ul class="consult__icons">
                 <li><a href="viber://add?number=380677308325" aria-label="Viber"><img src="img/common/viber_4.svg" width="30" height="30" alt="" loading="lazy"></a></li>
                 <li><a href="https://t.me/eurodrivers" target="_blank" rel="noopener" aria-label="Telegram"><img src="img/common/telegram_4.svg" width="30" height="30" alt="" loading="lazy"></a></li>
@@ -217,7 +218,7 @@
             </div>
           </div>
 
-          <img class="consult__phone" src="img/common/phone-call.png" width="400" height="803" alt="Телефон із вхідним дзвінком від TruckAcademy" loading="lazy">
+          <img class="consult__phone" data-reveal="group" src="img/common/phone-call.png" width="400" height="803" alt="Телефон із вхідним дзвінком від TruckAcademy" loading="lazy">
         </div>
       </div>
     </section>
@@ -252,7 +253,7 @@
       <div class="container">
         <h2 class="faq__title">Відповіді на поширені запитання</h2>
         <div class="faq__list">
-          <details class="faq__item">
+          <details class="faq__item" data-reveal="down">
             <summary class="faq__question">Які документи потрібні для оформлення чіп-карти?</summary>
             <div class="faq__answer">
               <p>Для подання заявки вам необхідно підготувати:</p>
@@ -265,28 +266,28 @@
             </div>
           </details>
 
-          <details class="faq__item">
+          <details class="faq__item" data-reveal="down">
             <summary class="faq__question">Скільки коштує виготовлення карти і які терміни?</summary>
             <div class="faq__answer">
               <p>Вартість виготовлення карти покоління G2 становить 4250 грн.<br>Термін виготовлення — від 7 до 15 робочих днів</p>
             </div>
           </details>
 
-          <details class="faq__item">
+          <details class="faq__item" data-reveal="down">
             <summary class="faq__question">Як подати заявку, якщо я за кордоном або в дорозі?</summary>
             <div class="faq__answer">
               <p>Ми максимально спростили процес: вам не потрібно нікуди їхати. Ви можете подати всі документи онлайн через Viber. Просто надішліть фото документів нашому менеджеру, і ми одразу розпочнемо процес оформлення.</p>
             </div>
           </details>
 
-          <details class="faq__item">
+          <details class="faq__item" data-reveal="down">
             <summary class="faq__question">Як я можу отримати готову карту в Європі?</summary>
             <div class="faq__answer">
               <p>Ми організовуємо доставку готових чіп-карт по всій території Європи за допомогою Нової Пошти. Це дозволяє отримати документ максимально швидко безпосередньо у країні вашого перебування (Польща, Німеччина, Чехія тощо).</p>
             </div>
           </details>
 
-          <details class="faq__item">
+          <details class="faq__item" data-reveal="down">
             <summary class="faq__question">Якого покоління карту я отримаю?</summary>
             <div class="faq__answer">
               <p>Наразі видаються виключно сучасні смарт-карти другого покоління (G2V2). Вони повністю відповідають новим вимогам ЄС 2025-2026 років, мають збільшений обсяг пам'яті (зберігають дані за останні 56 днів) та автоматично фіксують перетин кордонів.</p>

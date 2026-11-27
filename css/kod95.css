@@ -379,6 +379,87 @@
   }
 }
 
+/*
+  Появление при прокрутке (js/reveal.js). У списка и у каждого шага data-reveal="group": сами не прячутся, анимируем их части.
+  Список: линия вырастает сверху вниз, потом по ней дважды пробегает искра — градиент на фоне самой линии.
+  Шаг: кружок «выпрыгивает» (увеличивается чуть больше нужного и возвращается), один раз расходится кольцо, карточка поднимается.
+  Всё движение — около 5 с и потом замирает: дольше по правилам доступности нужна кнопка паузы.
+  Задержки считаются от номера среди появившихся вместе (--reveal-order): если шаги показались разом — по очереди
+*/
+@media screen {
+  .reveal-ready .steps__list:not(.is-revealed)::before {
+    scale: 1 0;
+  }
+
+  .reveal-ready .step:not(.is-revealed)::before {
+    scale: 0;
+  }
+
+  .reveal-ready .step:not(.is-revealed) .step__card {
+    opacity: 0;
+  }
+}
+
+/* Искра стоит выше линии (-60px) и не видна; анимация проводит её вниз за край линии */
+.reveal-ready .steps__list.is-revealed::before {
+  transform-origin: top;
+  background-image: linear-gradient(transparent, var(--color-accent), var(--color-primary), transparent);
+  background-repeat: no-repeat;
+  background-size: 100% 60px;
+  background-position: 0 -60px;
+  animation:
+    steps-line 1.6s var(--reveal-easing) calc(var(--reveal-order, 0) * var(--reveal-stagger)) backwards,
+    steps-spark 1.8s ease-in-out calc(var(--reveal-order, 0) * var(--reveal-stagger) + 1.4s) 2;
+}
+
+/* Кольцо без backwards: пока идёт задержка, его не видно */
+.reveal-ready .step.is-revealed::before {
+  animation:
+    step-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--reveal-order, 0) * var(--reveal-stagger)) backwards,
+    step-ring 1.2s ease-out calc(var(--reveal-order, 0) * var(--reveal-stagger) + 0.6s);
+}
+
+/* Карточка — общее появление снизу (reveal из components.css), чуть позже своего кружка */
+.reveal-ready .step.is-revealed .step__card {
+  animation: reveal var(--reveal-duration) var(--reveal-easing) calc(var(--reveal-order, 0) * var(--reveal-stagger) + 0.15s) backwards;
+}
+
+@keyframes steps-line {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes steps-spark {
+  from {
+    background-position: 0 -60px;
+  }
+
+  to {
+    background-position: 0 calc(100% + 60px);
+  }
+}
+
+@keyframes step-pop {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+/* Кольцо — контур кружка (outline повторяет скругление): расходится на 14px и тает */
+@keyframes step-ring {
+  from {
+    outline: 2px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
+    outline-offset: 0;
+  }
+
+  to {
+    outline: 2px solid transparent;
+    outline-offset: 14px;
+  }
+}
+
 /* ===== «Чому обирають нас» ===== */
 
 /* Телефон и планшет: причины списком с тонкими линиями, под ними две карточки — реестр и рейтинг */
