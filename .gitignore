@@ -4,6 +4,8 @@
 !.env.example
 server/config.*
 !server/config.example.*
+# Настоящие настройки и счётчики частоты обработчика заявок (на хостинге — вне папки сайта)
+private/
 
 # Оригиналы картинок до сжатия (скачивает scripts/download_images.py)
 img-original/
