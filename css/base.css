@@ -152,6 +152,17 @@ h4 {
   color: var(--color-error);
 }
 
+/* Сбой отправки заявки под кнопкой (показывает forms.js): крупнее ошибки поля, номер не разрывается переносом */
+.form-fail {
+  font-size: 14px;
+}
+
+.form-fail a {
+  font-weight: 600;
+  color: inherit;
+  white-space: nowrap;
+}
+
 /* После успешной отправки в форме видно только «Дякуємо!» (класс .is-sent ставит forms.js) */
 .is-sent > :not(.form-success) {
   display: none;

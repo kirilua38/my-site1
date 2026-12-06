@@ -1,10 +1,14 @@
-// Формы заявок: маска телефона, проверка полей, сообщение «Дякуємо!».
-// Отправки пока нет: sendLead() — заглушка, на шаге 18 её заменит запрос к нашему обработчику.
+// Формы заявок: маска телефона, проверка полей, отправка в наш обработчик api/lead.php.
+// «Дякуємо!» — только если обработчик ответил, что заявка принята; при любом сбое — сообщение с телефоном.
 //
 // Разметка: <form data-form novalidate> с полями name (необязательное) и phone (обязательное: 9 цифр после +380).
-// Поле ссылается на свой <p class="form-error"> через aria-describedby; последним в форме идёт <p class="form-success" hidden>.
+// Поле ссылается на свой <p class="form-error"> через aria-describedby; под кнопкой — <p class="form-error form-fail" hidden>
+// (сбой отправки), последним в форме идёт <p class="form-success" hidden>.
 
 function initForms() {
+  const ENDPOINT = '/api/lead.php';
+  // Обработчик сам ждёт Telegram до 10 с; дольше 15 с — считаем сбоем, иначе кнопка висела бы выключенной
+  const TIMEOUT_MS = 15000;
   const PHONE_DIGITS = 9;
   // Буквы любого алфавита, пробел, апостроф (три вида) и дефис
   const NAME_PATTERN = /^[\p{L}\s'’ʼ-]+$/u;
@@ -15,12 +19,21 @@ function initForms() {
     nameInvalid: "Ім'я може містити лише літери, пробіл, апостроф і дефіс",
   };
 
-  // Цифры номера после +380
+  // Цифры номера после +380. Префиксы убираем сразу, как только они появились в начале, —
+  // и при вставке целого номера, и при наборе по цифре (поле не даёт набрать больше 9 цифр,
+  // поэтому ждать полного номера нельзя: «38067…» обрезалось бы до чужого «380671234»).
   function phoneDigits(value) {
     let digits = value.replace(/\D/g, '');
-    // Вставили или автозаполнили полный международный номер (380XXXXXXXXX) — код страны уже стоит перед полем
-    if (digits.length >= 12 && digits.startsWith('380')) digits = digits.slice(3);
-    // Местный формат (0XXXXXXXXX): после +380 номер с нуля не начинается
+    // Международный префикс 00 и местный 0: после +380 номер с нуля не начинается
+    digits = digits.replace(/^0+/, '');
+    // Код страны (+380…, 00380…, 380…) или старый междугородний префикс «8 0XX…»:
+    // после +380 номер не начинается ни с 380, ни с 80 (кроме бесплатных 0-800 — их для звонка не оставляют)
+    if (digits.startsWith('380')) {
+      digits = digits.slice(3);
+    } else if (digits.startsWith('80')) {
+      digits = digits.slice(1);
+    }
+    // Ноль, который шёл за префиксом («8 0XX…», «+380 0XX…»)
     digits = digits.replace(/^0+/, '');
     return digits.slice(0, PHONE_DIGITS);
   }
@@ -60,20 +73,35 @@ function initForms() {
     }
   }
 
-  // Заявка для обработчика (шаг 18): метка формы, имя, телефон в международном виде, ловушка для ботов
+  // Заявка для обработчика: метка формы, адрес страницы, имя, телефон в международном виде, ловушка для ботов
   function collect(form) {
     const data = new FormData(form);
     return {
       form: data.get('form') || '',
+      page: location.pathname,
       name: (data.get('name') || '').trim(),
       phone: `+380${phoneDigits(data.get('phone') || '')}`,
       website: data.get('website') || '',
     };
   }
 
-  // Заглушка до шага 18: заявку никуда не отправляем и сразу считаем успешной
-  function sendLead(lead) {
-    return Promise.resolve(lead);
+  // Успех — только ответ 2xx с {"ok":true}. Всё остальное (нет сети, таймаут, ошибка сервера, отказ
+  // обработчика, ответ не JSON) заканчивается исключением — его ловит обработчик отправки формы
+  async function sendLead(lead) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    try {
+      const response = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(lead),
+        signal: controller.signal,
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error(`Заявку не прийнято: ${response.status}`);
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   function fieldsOf(form) {
@@ -88,10 +116,17 @@ function initForms() {
     success.focus();
   }
 
+  // Сообщение о сбое отправки: role="alert" в разметке — его прочитает программа экранного чтения
+  function showFail(form, visible) {
+    const fail = form.querySelector('.form-fail');
+    if (fail) fail.hidden = !visible;
+  }
+
   function resetForm(form) {
     form.reset();
     form.classList.remove('is-sent');
     form.querySelector('.form-success').hidden = true;
+    showFail(form, false);
     fieldsOf(form).forEach((input) => showError(input, ''));
   }
 
@@ -121,21 +156,29 @@ function initForms() {
       }
 
       // Пока заявка отправляется, кнопка выключена — второй раз её не нажать
+      showFail(form, false);
       button.disabled = true;
       try {
         await sendLead(collect(form));
         showSuccess(form);
+      } catch {
+        // Причину посетителю не показываем: введённое остаётся в полях, можно повторить или позвонить
+        showFail(form, true);
       } finally {
         button.disabled = false;
       }
     });
 
     // В модальном окне после закрытия отправленная форма возвращается в начальный вид;
-    // неотправленную не трогаем, чтобы случайное закрытие не стирало введённое
+    // у неотправленной стираем только сообщение о сбое, введённое не трогаем — закрыть окно можно и случайно
     const dialog = form.closest('dialog');
     if (dialog) {
       dialog.addEventListener('close', () => {
-        if (form.classList.contains('is-sent')) resetForm(form);
+        if (form.classList.contains('is-sent')) {
+          resetForm(form);
+        } else {
+          showFail(form, false);
+        }
       });
     }
   });
