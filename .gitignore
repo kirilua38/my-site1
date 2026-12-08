@@ -10,6 +10,9 @@ private/
 # Оригиналы картинок до сжатия (скачивает scripts/download_images.py)
 img-original/
 
+# Архив сайта для хостинга (собирает scripts/build-zip.sh)
+dist/
+
 # Python
 __pycache__/
 
