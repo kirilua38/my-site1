@@ -10,6 +10,7 @@ cd "$(dirname "$0")/.."
 
 # Белый список: всё, что нужно сайту на хостинге
 FILES=(
+  .htaccess
   index.html
   kod95ukr.html
   chipcard.html

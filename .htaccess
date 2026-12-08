@@ -1,0 +1,33 @@
+# Настройки Apache для всего сайта (хостинг netx). Встроенный сервер PHP на компьютере этот файл не читает.
+# Переадресации пока временные (302): браузер их не запоминает навсегда. Постоянными (301) станут на шаге 29д4.
+#
+# cPanel может дописать сюда свой блок «BEGIN cPanel-generated php ini directives» (путь к журналу ошибок PHP).
+# В git его нет: в пути логин аккаунта cPanel, а репозиторий публичный. Без блока PHP пишет ошибки
+# в файл error_log рядом со скриптом — правило ниже не даёт открыть его из браузера.
+<Files "error_log">
+  Require all denied
+</Files>
+
+# Не показывать список файлов в папках без index.html (/api/, /img/, /css/ …)
+Options -Indexes
+
+# Чистые адреса страниц: / вместо /index.html, /kod95ukr вместо /kod95ukr.html
+RewriteEngine On
+
+# 1. /index.html → /
+#    THE_REQUEST — строка запроса от браузера: так не ловим собственный внутренний переход из правила 4
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ / [R=302,L]
+
+# 2. /kod95ukr.html → /kod95ukr
+RewriteCond %{THE_REQUEST} \s/([a-z0-9-]+)\.html[\s?]
+RewriteRule ^([a-z0-9-]+)\.html$ /$1 [R=302,L]
+
+# 3. /kod95ukr/ → /kod95ukr (настоящие папки не трогаем)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=302,L]
+
+# 4. /kod95ukr → внутри сервера отдаём kod95ukr.html, в адресной строке остаётся /kod95ukr
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([a-z0-9-]+)$ $1.html [L]
