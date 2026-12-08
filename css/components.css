@@ -2420,12 +2420,6 @@ html:has(dialog[open]) {
   color: var(--color-primary);
 }
 
-.bento__button--outline {
-  border: 2px solid color-mix(in srgb, var(--color-text-on-dark) 35%, transparent);
-  background-color: color-mix(in srgb, var(--color-text-on-dark) 10%, transparent);
-  color: var(--color-text-on-dark);
-}
-
 /* Планшет: крупнее шрифты и отступы, кнопки в ряд */
 @media (min-width: 640px) {
   .bento {

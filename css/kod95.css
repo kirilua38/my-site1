@@ -614,23 +614,6 @@
   color: var(--color-text-muted);
 }
 
-/* Кнопка — общая .btn (градиент и наведение), здесь размеры и тень; на телефоне во всю ширину */
-.why-card__button {
-  display: flex;
-  gap: 8px;
-  width: 100%;
-  margin-top: 18px;
-  padding: 14px 24px;
-  box-shadow: var(--shadow-button);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.why-card__button svg {
-  width: 16px;
-  height: 16px;
-}
-
 /* Планшет: крупнее, у реестра значок слева, карточки не шире 540px */
 @media (min-width: 640px) {
   .why {
@@ -705,13 +688,6 @@
 
   .why-card__text {
     font-size: 14px;
-  }
-
-  .why-card__button {
-    display: inline-flex;
-    width: auto;
-    padding: 14px 28px;
-    font-size: 14.5px;
   }
 }
 
