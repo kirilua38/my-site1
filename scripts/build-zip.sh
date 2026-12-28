@@ -15,6 +15,7 @@ FILES=(
   kod95ukr.html
   chipcard.html
   contacts.html
+  faq.html
   css
   js
   img

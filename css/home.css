@@ -29,7 +29,7 @@
 
 /* Каждое предложение заголовка — своей строкой: зелёное выделение и третья строка — блоки внутри <h1> */
 .page-hero--home .page-hero__title {
-  margin-bottom: 16px;
+  margin-bottom: 28px;
   font-size: 30px;
   line-height: 1.15;
   color: inherit;
@@ -52,25 +52,14 @@
   line-height: 1.25;
 }
 
-.page-hero--home .page-hero__text {
-  max-width: none;
-  margin-bottom: 28px;
-  font-size: 16px;
-  color: var(--color-text-muted-on-dark);
-}
-
 @media (min-width: 640px) {
   .page-hero--home .page-hero__inner {
     padding-block: 100px 110px;
   }
 
   .page-hero--home .page-hero__title {
-    font-size: 44px;
-  }
-
-  .page-hero--home .page-hero__text {
     margin-bottom: 40px;
-    font-size: 18px;
+    font-size: 44px;
   }
 }
 
@@ -90,11 +79,6 @@
 
   .page-hero--home .page-hero__title {
     font-size: clamp(44px, 4.4vw, 60px);
-  }
-
-  .page-hero--home .page-hero__text {
-    margin-bottom: 40px;
-    font-size: 22px;
   }
 
   .page-hero--home .page-hero__features {
@@ -432,6 +416,11 @@
   color: var(--color-text-muted);
 }
 
+/* В карточке без зелёной строки (.direction-card__lead) описание идёт сразу за заголовком — отступ, как был под строкой */
+.direction-card__title + .direction-card__text {
+  margin-top: 6px;
+}
+
 .direction-card__chips {
   display: flex;
   flex-wrap: wrap;
@@ -626,6 +615,10 @@
   .direction-card__text {
     margin-bottom: 24px;
     font-size: 15px;
+  }
+
+  .direction-card__title + .direction-card__text {
+    margin-top: 12px;
   }
 
   .direction-card__chips {

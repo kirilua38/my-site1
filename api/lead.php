@@ -36,6 +36,8 @@ const PAGES = [
     '/chipcard.html' => 'Чіп-карта',
     '/contacts' => 'Контакти',
     '/contacts.html' => 'Контакти',
+    '/faq' => 'Часті запитання',
+    '/faq.html' => 'Часті запитання',
 ];
 
 function respond(int $status, bool $ok): never

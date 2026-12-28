@@ -1,0 +1,280 @@
+/*
+  Страница «Часті запитання».
+  Mobile-first: база — телефон, @media (min-width: 640px) — планшет, (min-width: 980px) — компьютер.
+
+  Общие блоки описаны в components.css, здесь — только то, чего нет на других страницах или что здесь другое.
+  Этот файл подключается позже components.css, поэтому при равной силе селектора побеждают его правила.
+*/
+
+/* ===== Заголовок страницы: подпись, название и вступление по центру ===== */
+
+.faq-intro {
+  padding-block: 32px 48px;
+  text-align: center;
+}
+
+/* Под заголовком сразу вступление, а не содержимое секции — отступ меньше общего */
+.faq-intro .section-title {
+  margin-bottom: 14px;
+}
+
+.faq-intro__text {
+  max-width: 620px;
+  margin-inline: auto;
+  font-size: 16px;
+}
+
+/* ===== Оглавление: ссылки на разделы ===== */
+
+/* Телефон: столбиком. Планшет: три плитки и под ними две. Компьютер: пять в ряд */
+.faq-nav {
+  margin-top: 28px;
+}
+
+.faq-nav__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faq-nav__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  height: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: var(--radius-button);
+  background-color: var(--color-bg-accent);
+  color: var(--color-primary);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+}
+
+/* Стрелка вниз: уголок из двух границ квадратика */
+.faq-nav__link::after {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.faq-nav__link:hover,
+.faq-nav__link:focus-visible {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-dark);
+}
+
+/* ===== Раздел вопросов: заголовок и список. Сам вопрос-ответ — общий .faq__item ===== */
+
+/* Переход по оглавлению останавливается выше раздела, а не впритык к краю экрана: на телефоне и планшете
+   справа сверху закреплён бургер (15px + 48px, components.css), длинный заголовок иначе заходил бы под него */
+.faq-group {
+  scroll-margin-top: 72px;
+}
+
+/* Заголовок раздела меньше заголовка страницы и стоит по левому краю вопросов: ширина та же, что у .faq__list */
+.faq-group__title {
+  max-width: 760px;
+  margin: 0 auto 18px;
+  font-size: 23px;
+}
+
+/* Между разделами воздуха больше, чем между вопросами: видно, где начинается новый */
+.faq-group + .faq-group {
+  margin-top: 40px;
+}
+
+/* Ссылок в ответах здесь много, а общий оранжевый на белом читается плохо: берём основной цвет и подчёркиваем всегда,
+   чтобы ссылку было видно не только по цвету. При наведении и фокусе линия толще */
+.faq__answer a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline 1px;
+  text-underline-offset: 3px;
+}
+
+.faq__answer a:hover,
+.faq__answer a:focus-visible {
+  text-decoration: underline 2px;
+}
+
+/* Номер телефона не разрывается переносом строки */
+.faq__phone {
+  white-space: nowrap;
+}
+
+/* ===== «Залишилося запитання?»: плашка — общая .bento__cta, здесь текст, телефон и источники ===== */
+
+.faq-help {
+  padding-top: 48px;
+}
+
+/* Отступ сверху даёт секция, а не плашка. Светлый край градиента темнее общего: здесь на нём абзац мелкого белого текста,
+   на обычном --color-accent он читается плохо. Заголовок и ссылки белые, как весь текст на зелёном */
+.faq-help .bento__cta {
+  margin-top: 0;
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 35%, var(--color-primary)) 0%, var(--color-primary) 100%);
+}
+
+.faq-help .bento__cta-title {
+  font-size: 23px;
+  color: inherit;
+}
+
+.faq-help__text {
+  max-width: 640px;
+  font-size: 16px;
+}
+
+.faq-help__text a,
+.faq-help__phone {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.faq-help__phone {
+  padding-block: 6px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.faq-help__phone:hover,
+.faq-help__phone:focus-visible {
+  text-decoration: underline;
+}
+
+/* Дата проверки и источники: мельче основного текста, ссылки в строку с переносом */
+.faq-sources {
+  margin-top: 28px;
+  font-size: 14px;
+}
+
+.faq-sources__title {
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+.faq-sources__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faq-sources__list a {
+  display: inline-block;
+  padding-block: 5px;
+  color: var(--color-primary);
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .faq-intro {
+    padding-block: 40px 56px;
+  }
+
+  .faq-intro__text {
+    font-size: 18px;
+  }
+
+  /* Шесть долей: плитка верхнего ряда занимает две, две нижние — по три */
+  .faq-nav__list {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+  }
+
+  .faq-nav__list li {
+    grid-column: span 2;
+  }
+
+  .faq-nav__list li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .faq-group__title {
+    margin-bottom: 20px;
+    font-size: 27px;
+  }
+
+  .faq-group + .faq-group {
+    margin-top: 48px;
+  }
+
+  .faq-help {
+    padding-top: 56px;
+  }
+
+  .faq-help .bento__cta-title {
+    font-size: 27px;
+  }
+
+  .faq-help .bento__cta-buttons {
+    align-items: center;
+  }
+}
+
+@media (min-width: 980px) {
+  .faq-intro {
+    padding-block: 64px;
+  }
+
+  .faq-intro .section-title {
+    margin-bottom: 18px;
+  }
+
+  .faq-nav {
+    margin-top: 40px;
+  }
+
+  .faq-nav__list {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .faq-nav__list li,
+  .faq-nav__list li:nth-child(n + 4) {
+    grid-column: auto;
+  }
+
+  /* От прилипшей шапки на экране остаётся ряд меню 60px (components.css) — плюс 24px воздуха */
+  .faq-group {
+    scroll-margin-top: 84px;
+  }
+
+  .faq-group__title {
+    margin-bottom: 24px;
+    font-size: 30px;
+  }
+
+  .faq-group + .faq-group {
+    margin-top: 64px;
+  }
+
+  .faq-help {
+    padding-top: 80px;
+  }
+
+  .faq-help .bento__cta-title {
+    font-size: 30px;
+  }
+
+  /* Телефон под кнопкой, а не рядом: тексту слева остаётся больше места */
+  .faq-help .bento__cta-buttons {
+    flex-direction: column;
+  }
+}

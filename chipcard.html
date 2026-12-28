@@ -37,7 +37,7 @@
   <script src="js/reveal.js" defer></script>
 </head>
 <body>
-  <!-- Шапка: одинаковая на всех страницах (index.html, kod95ukr.html, chipcard.html, contacts.html; на contacts.html — с классом header--solid). Правишь в одной — повтори во всех -->
+  <!-- Шапка: одинаковая на всех страницах (index.html, kod95ukr.html, chipcard.html, contacts.html, faq.html; на contacts.html и faq.html — с классом header--solid). Правишь в одной — повтори во всех -->
   <header class="header">
     <div class="header__inner container">
       <a class="header__logo" href="/">
@@ -59,6 +59,7 @@
             <li><a class="nav__link" href="/">Головна</a></li>
             <li><a class="nav__link" href="/kod95ukr">Код 95</a></li>
             <li><a class="nav__link" href="/chipcard" aria-current="page">Чіп-карта</a></li>
+            <li><a class="nav__link" href="/faq">Запитання</a></li>
             <li><a class="nav__link" href="/contacts">Контакти</a></li>
           </ul>
         </nav>
@@ -88,7 +89,7 @@
         <ul class="page-hero__features">
           <li><span>Вартість: <strong>4250 грн.</strong> (з ПДВ)</span></li>
           <li><span>Термін: від <strong>7</strong> до <strong>15</strong> робочих днів</span></li>
-          <li><span>Отримання чіп-карти<br>в Україні та Європі</span></li>
+          <li><span>Отримання чіп-карти<br>в Україні</span></li>
           <li><span>Подача документів<br>онлайн за <strong>1 хвилину</strong></span></li>
         </ul>
         <button class="btn page-hero__button" type="button" data-modal-open="consultation">Отримати консультацію</button>
@@ -133,7 +134,7 @@
               <ul class="bento__info-list">
                 <li>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span>Якщо у вас вже є діюча чіп-карта, подати заяву на отримання ви можете не раніше ніж 180 днів до закінчення терміну дії.</span>
+                  <span>Якщо у вас вже є діюча чіп-карта, подати заяву на отримання ви можете не раніше ніж 90 днів до закінчення терміну дії.</span>
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 7h.01M7 12h10M7 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -280,24 +281,18 @@
           </details>
 
           <details class="faq__item" data-reveal="down">
-            <summary class="faq__question">Як я можу отримати готову карту в Європі?</summary>
-            <div class="faq__answer">
-              <p>Ми організовуємо доставку готових чіп-карт по всій території Європи за допомогою Нової Пошти. Це дозволяє отримати документ максимально швидко безпосередньо у країні вашого перебування (Польща, Німеччина, Чехія тощо).</p>
-            </div>
-          </details>
-
-          <details class="faq__item" data-reveal="down">
             <summary class="faq__question">Якого покоління карту я отримаю?</summary>
             <div class="faq__answer">
               <p>Наразі видаються виключно сучасні смарт-карти другого покоління (G2V2). Вони повністю відповідають новим вимогам ЄС 2025-2026 років, мають збільшений обсяг пам'яті (зберігають дані за останні 56 днів) та автоматично фіксують перетин кордонів.</p>
             </div>
           </details>
         </div>
+        <p class="faq__more" data-reveal="down"><a class="faq__more-link" href="/faq#chip-karta">Усі запитання <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
   </main>
 
-  <!-- Подвал: одинаковый на всех страницах (index.html, kod95ukr.html, chipcard.html, contacts.html; на contacts.html этот блок в <main>, с <h1>). Правишь в одной — повтори во всех -->
+  <!-- Подвал: одинаковый на всех страницах (index.html, kod95ukr.html, chipcard.html, contacts.html, faq.html; на contacts.html этот блок в <main>, с <h1>). Правишь в одной — повтори во всех -->
   <footer class="footer">
     <div class="container">
       <h2 class="footer__title">Зв'яжіться з нами!</h2>
